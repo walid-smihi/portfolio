@@ -26,6 +26,7 @@ body[data-theme="dark"] {
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 
 body {
   font-family: "Space Grotesk", "Segoe UI", sans-serif;
@@ -117,6 +118,33 @@ body[data-theme="dark"] .theme-icon {
 .hero-section {
   border-top: 0;
   padding-top: 2.2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  inset: -25% -10% auto -10%;
+  height: 460px;
+  background:
+    radial-gradient(420px circle at 14% 25%, color-mix(in srgb, var(--accent) 32%, transparent) 0%, transparent 70%),
+    radial-gradient(360px circle at 82% 8%, color-mix(in srgb, var(--accent-strong) 26%, transparent) 0%, transparent 70%);
+  filter: blur(30px);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-layout {
+  position: relative;
+  z-index: 1;
+}
+
+.accent-text {
+  background: linear-gradient(100deg, var(--accent), var(--accent-strong));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero-layout h1,
@@ -159,16 +187,32 @@ body[data-theme="dark"] .theme-icon {
   border-radius: 999px;
   padding: 0.62rem 0.95rem;
   font-weight: 700;
+  display: inline-block;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
 }
 
 .btn-solid {
   background: var(--accent);
   color: #fff;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.btn-solid:hover,
+.btn-solid:focus-visible {
+  transform: translateY(-2px);
+  background: var(--accent-strong);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 .btn-ghost {
   border: 1px solid var(--ink);
   color: var(--ink);
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
 .section-head {
@@ -182,6 +226,139 @@ body[data-theme="dark"] .theme-icon {
 .section-head p {
   margin: 0;
   color: var(--muted);
+}
+
+.section-head.sub-head {
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent 35%);
+}
+
+.section-head.sub-head h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+}
+
+/* Featured project (TraceForge) */
+.featured-project {
+  margin-top: 1.4rem;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 1.7rem;
+  align-items: stretch;
+  border-radius: 20px;
+  padding: 1.7rem;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--paper) 96%, white 4%), color-mix(in srgb, var(--paper) 88%, var(--accent) 6%));
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line) 68%);
+  box-shadow: 0 20px 44px rgba(20, 20, 30, 0.12);
+}
+
+.featured-media {
+  display: flex;
+  align-items: center;
+}
+
+.mockup-window {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0f1218;
+  border: 1px solid #253245;
+  box-shadow: 0 22px 46px rgba(10, 12, 20, 0.4);
+}
+
+.mockup-bar {
+  display: flex;
+  gap: 0.42rem;
+  padding: 0.6rem 0.7rem;
+  background: #171b23;
+  border-bottom: 1px solid #253245;
+}
+
+.mockup-bar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3a4152;
+}
+
+.mockup-bar span:nth-child(1) { background: #ff5f57; }
+.mockup-bar span:nth-child(2) { background: #febc2e; }
+.mockup-bar span:nth-child(3) { background: #28c840; }
+
+.mockup-code {
+  margin: 0;
+  padding: 1rem 1.1rem 1.2rem;
+  color: #8ef5a4;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.featured-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.featured-tag {
+  display: inline-block;
+  width: fit-content;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-radius: 999px;
+  padding: 0.22rem 0.7rem;
+}
+
+.featured-content h3 {
+  margin: 0.35rem 0 0.55rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+  line-height: 1.1;
+}
+
+.featured-lead {
+  margin: 0 0 0.95rem;
+  color: var(--muted);
+}
+
+.featured-features {
+  margin: 0 0 1.05rem;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.42rem;
+}
+
+.featured-features li {
+  font-size: 0.92rem;
+}
+
+.stack-badges {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.stack-badges li {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.26rem 0.62rem;
+  border-radius: 999px;
+  color: var(--accent-strong);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.featured-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
 .project-grid {
@@ -198,13 +375,14 @@ body[data-theme="dark"] .theme-icon {
   padding: 1rem;
   text-decoration: none;
   color: inherit;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .project-card:hover,
 .project-card:focus-visible {
   transform: translateY(-3px);
-  box-shadow: 0 9px 20px rgba(24, 34, 50, 0.12);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line) 55%);
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--accent) 16%, rgba(24, 34, 50, 0.12));
 }
 
 .tag {
@@ -233,6 +411,13 @@ body[data-theme="dark"] .theme-icon {
   border-radius: 14px;
   padding: 1rem;
   background: color-mix(in srgb, var(--paper) 94%, white 6%);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line) 65%);
+  box-shadow: 0 10px 22px rgba(24, 34, 50, 0.1);
 }
 
 .chips {
@@ -250,6 +435,12 @@ body[data-theme="dark"] .theme-icon {
   padding: 0.27rem 0.62rem;
   font-size: 0.86rem;
   background: color-mix(in srgb, var(--paper) 95%, white 5%);
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.chips li:hover {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--line) 50%);
+  color: var(--accent-strong);
 }
 
 .section-timeline {
@@ -461,6 +652,14 @@ body[data-theme="dark"] .timeline-stage {
   .project-grid,
   .skills-grid {
     grid-template-columns: 1fr;
+  }
+
+  .featured-project {
+    grid-template-columns: 1fr;
+  }
+
+  .mockup-code {
+    font-size: 0.74rem;
   }
 }
 

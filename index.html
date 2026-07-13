@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260222-1" />
+  <link rel="stylesheet" href="styles.css?v=20260713-1" />
 </head>
 <body>
   <header class="site-header">
@@ -29,9 +29,10 @@
 
   <main id="top">
     <section class="section hero-section reveal">
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-layout">
         <p class="eyebrow">Portfolio • Développeur logiciel</p>
-        <h1>Concevoir des solutions fiables, lisibles et vraiment utiles.</h1>
+        <h1>Concevoir des solutions fiables, lisibles et <span class="accent-text">vraiment utiles</span>.</h1>
         <p class="hero-copy">Je cherche une alternance pour septembre 2026 afin de préparer un Master Informatique spécialisé en Intelligence Artificielle, avec une approche terrain: comprendre vite, livrer proprement, améliorer en continu.</p>
         <div class="hero-actions">
           <a class="btn btn-solid" href="#projets">Voir mes projets</a>
@@ -46,6 +47,51 @@
         <div class="section-head">
           <h2>Mes projets</h2>
           <p>Des projets orientés résultat, utilisables et documentés.</p>
+        </div>
+
+        <article class="featured-project">
+          <div class="featured-media">
+            <div class="mockup-window" aria-hidden="true">
+              <div class="mockup-bar"><span></span><span></span><span></span></div>
+              <pre class="mockup-code"><code>REQ-042  timeout de réservation = 4 min
+REQ-051  durée max validation 3DS = 5 min
+&gt; conflit détecté (RULE-002)
+&gt; impact : apps/api/payments/*, 3 tests liés
+
+$ traceforge scan ./apps/api
+✓ 214 fichiers indexés
+✓ 38 exigences liées au code
+✓ rapport d'impact exporté → impact.pdf</code></pre>
+            </div>
+          </div>
+          <div class="featured-content">
+            <p class="tag featured-tag">Projet vitrine</p>
+            <h3>TraceForge</h3>
+            <p class="featured-lead">Outil local-first de traçabilité logicielle : il relie automatiquement les exigences d'un projet au code et aux tests, détecte les conflits avant qu'ils ne deviennent des bugs en prod, et génère des rapports d'impact — le tout sans envoyer la moindre donnée dans le cloud.</p>
+            <ul class="featured-features">
+              <li>Extraction des exigences depuis des specs PDF / Markdown / DOCX via LLM</li>
+              <li>Scan du dépôt et suggestion de liens de traçabilité par similarité vectorielle</li>
+              <li>Détection de conflits entre exigences (ex : un timeout plus court que le délai qu'il est censé couvrir)</li>
+              <li>Analyse d'impact et rapports Markdown/PDF générés avant de merger une PR</li>
+              <li>Application desktop installable (Tauri) ou déploiement Docker, LLM local via Ollama</li>
+            </ul>
+            <ul class="stack-badges">
+              <li>Next.js</li>
+              <li>TypeScript</li>
+              <li>FastAPI</li>
+              <li>SQLite</li>
+              <li>Tauri</li>
+              <li>Ollama</li>
+            </ul>
+            <div class="featured-actions">
+              <a class="btn btn-solid" href="https://github.com/walid-smihi/TraceForge" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub</a>
+              <a class="btn btn-ghost" href="https://github.com/walid-smihi/TraceForge#readme" target="_blank" rel="noopener noreferrer">Lire la documentation</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="section-head sub-head">
+          <h3>Autres projets</h3>
         </div>
         <div class="project-grid">
           <a class="project-card" href="https://github.com/walid-smihi/Voxbridge" target="_blank" rel="noopener noreferrer">
@@ -171,6 +217,6 @@
     <p>© <span id="year"></span> Walid Smihi</p>
   </footer>
 
-  <script src="script.js?v=20260222-1"></script>
+  <script src="script.js?v=20260713-1"></script>
 </body>
 </html>
