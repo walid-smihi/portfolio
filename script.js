@@ -46,6 +46,30 @@ if (menuToggle && mainNav) {
   });
 }
 
+const timelineItems = Array.from(document.querySelectorAll('.timeline-item'));
+
+timelineItems.forEach((item) => {
+  const trigger = item.querySelector('.timeline-trigger');
+  if (!trigger) return;
+
+  trigger.addEventListener('click', () => {
+    const wasOpen = item.classList.contains('is-open');
+
+    timelineItems.forEach((other) => {
+      other.classList.remove('is-open');
+      const otherTrigger = other.querySelector('.timeline-trigger');
+      if (otherTrigger) {
+        otherTrigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    if (!wasOpen) {
+      item.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
 const revealObserver = new IntersectionObserver(
   (entries, obs) => {
     entries.forEach((entry) => {
