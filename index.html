@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260713-1" />
+  <link rel="stylesheet" href="styles.css?v=20260713-2" />
 </head>
 <body>
   <header class="site-header">
@@ -33,11 +33,10 @@
       <div class="container hero-layout">
         <p class="eyebrow">Portfolio • Développeur logiciel</p>
         <h1>Concevoir des solutions fiables, lisibles et <span class="accent-text">vraiment utiles</span>.</h1>
-        <p class="hero-copy">Je cherche une alternance pour septembre 2026 afin de préparer un Master Informatique spécialisé en Intelligence Artificielle, avec une approche terrain: comprendre vite, livrer proprement, améliorer en continu.</p>
+        <p class="hero-copy">Titulaire d'une Licence Informatique, je recherche une alternance pour septembre 2026 afin d'intégrer un cycle ingénieur sur 3 ans, avec une approche terrain: comprendre vite, livrer proprement, améliorer en continu.</p>
         <div class="hero-actions">
           <a class="btn btn-solid" href="#projets">Voir mes projets</a>
           <a class="btn btn-ghost" href="#parcours">Explorer mon parcours</a>
-          <a class="btn btn-ghost" href="cv_walid_smihi_alternance_2026.pdf" target="_blank" rel="noopener noreferrer">Voir mon CV</a>
         </div>
       </div>
     </section>
@@ -129,40 +128,41 @@ $ traceforge scan ./apps/api
         </div>
         <div class="skills-grid">
           <article class="skill-card">
-            <h3>Langages</h3>
+            <h3>Cloud &amp; Performance</h3>
             <ul class="chips">
-              <li>C++</li>
-              <li>Python</li>
-              <li>SQL</li>
-              <li>Bash</li>
-              <li>JavaScript</li>
-              <li>PHP</li>
-              <li>R</li>
-              <li>OCaml</li>
-              <li>Prolog</li>
-              <li>ASM x86</li>
-            </ul>
-          </article>
-          <article class="skill-card">
-            <h3>Outils / environnements</h3>
-            <ul class="chips">
+              <li>AWS EC2</li>
+              <li>AWS S3</li>
+              <li>AWS ElastiCache</li>
+              <li>Redis</li>
               <li>Docker</li>
-              <li>Git</li>
-              <li>Linux</li>
-              <li>Qt Project</li>
-              <li>PyCharm</li>
-              <li>VS Code</li>
+              <li>Git (workflow avancé)</li>
+              <li>Optimisation d'infrastructure</li>
             </ul>
           </article>
           <article class="skill-card">
-            <h3>Domaines maîtrisés</h3>
+            <h3>IA &amp; Automatisation</h3>
             <ul class="chips">
-              <li>Développement logiciel</li>
-              <li>Programmation orientée objet</li>
-              <li>Bases de données</li>
-              <li>Automatisation</li>
-              <li>Algorithmique</li>
-              <li>Tests et fiabilité</li>
+              <li>Python</li>
+              <li>Bash</li>
+              <li>Whisper.cpp (Edge AI)</li>
+              <li>Pandas</li>
+              <li>NumPy</li>
+              <li>Deep Learning (CNN)</li>
+              <li>scikit-learn</li>
+              <li>PyTorch</li>
+              <li>Power BI</li>
+              <li>Jupyter Notebook</li>
+              <li>Ollama (LLM local)</li>
+              <li>OpenAI API</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3>IoT &amp; Systèmes embarqués</h3>
+            <ul class="chips">
+              <li>C</li>
+              <li>C++</li>
+              <li>Assembleur (NASM)</li>
+              <li>Lex / Yacc</li>
             </ul>
           </article>
         </div>
@@ -170,36 +170,72 @@ $ traceforge scan ./apps/api
     </section>
 
     <section id="parcours" class="section section-timeline reveal">
-  <div class="timeline-top container">
-    <h2>Parcours interactif</h2>
-    <p>Survolez mon histoire, dès le plus jeune âge et jusqu'à aujourd'hui grâce à cette frise interactive, qui permet d'expliquer mon parcours professionnel.</p>
-  </div>
+      <div class="container">
+        <div class="section-head">
+          <h2>Parcours</h2>
+          <p>Du premier ordinateur démonté à la recherche d'un cycle ingénieur en alternance.</p>
+        </div>
 
-  <div class="timeline-stage" id="timelineStage" aria-label="Frise de parcours interactive">
-    <div class="timeline-bg-noise" aria-hidden="true"></div>
-    <div class="timeline-rail" aria-hidden="true"></div>
-    <div class="timeline-progress" id="timelineProgress" aria-hidden="true"></div>
-    <div class="timeline-cursor" id="timelineCursor" aria-hidden="true"></div>
-
-    <button class="event-node" data-step="step1" data-x="8" style="left:8%; top:49%;" type="button"><span>Débuts</span></button>
-    <button class="event-node" data-step="step2" data-x="20" style="left:20%; top:54%;" type="button"><span>Scolarité</span></button>
-    <button class="event-node" data-step="step3" data-x="34" style="left:34%; top:47%;" type="button"><span>Déclic</span></button>
-    <button class="event-node" data-step="step4" data-x="48" style="left:48%; top:53%;" type="button"><span>Spécialisation</span></button>
-    <button class="event-node" data-step="step5" data-x="61" style="left:61%; top:46%;" type="button"><span>Stage</span></button>
-    <button class="event-node" data-step="step6" data-x="73" style="left:73%; top:55%;" type="button"><span>Australie</span></button>
-    <button class="event-node" data-step="step7" data-x="85" style="left:85%; top:48%;" type="button"><span>Retour</span></button>
-    <button class="event-node active" data-step="step8" data-x="94" style="left:94%; top:52%;" type="button"><span>Objectif</span></button>
-
-    <article id="eventCard" class="event-card event-card-visible" aria-live="polite">
-      <h3 id="eventTitle">Objectif</h3>
-      <div class="event-preview-wrap">
-        <p id="eventPreview" class="event-preview">Aujourd’hui, je suis en 3ᵉ année de Licence Informatique, et je sais à quel point il est important d’avoir un profil réellement livrable sur le marché du travail...</p>
-        <div class="event-preview-fade" aria-hidden="true"></div>
+        <ol class="timeline-list">
+          <li class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-body">
+              <p class="timeline-tag">Débuts</p>
+              <p>Tout a commencé quand j'étais encore très jeune, vers l'âge de 11–12 ans. Mon père récupérait des ordinateurs dans des vide-greniers, et moi, je m'amusais à faire ce que les autres voulaient éviter : les réparer. Au final, c'était souvent de petits problèmes : une RAM ou un disque dur défectueux, un système d'exploitation à réinstaller, des drivers manquants, ou encore des ordinateurs revendus simplement parce que le mot de passe avait été oublié — alors qu'il me fallait parfois moins de cinq minutes pour contourner le problème.</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-body">
+              <p class="timeline-tag">Scolarité</p>
+              <p>Ensuite, comme beaucoup d'autres à cet âge, j'ai consacré une grande partie de mon temps aux jeux vidéo, tout en poursuivant ma scolarité, d'abord au collège puis au lycée Mongazon à Angers. Je n'étais pas le meilleur élève, mais pas non plus le moins bon. J'aimais aller à l'école, et à côté de ça, je savais déjà que j'avais une certaine appétence pour l'informatique — sans forcément chercher à comprendre pourquoi.</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-body">
+              <p class="timeline-tag">Déclic</p>
+              <p>Au début de mes études, j'ai aussi fait plusieurs petits boulots, notamment agent d'accueil pour les matchs du SCO d'Angers avec Pavona Agency, ainsi qu'employé de rayon à Brico Dépôt. C'est à cette période que les premiers outils d'IA générative, comme ChatGPT, ont commencé à se démocratiser. Avant cela, je faisais partie de ceux qui associaient surtout l'intelligence artificielle à des robots ou à quelque chose de très abstrait. Je n'imaginais pas à quel point l'IA pouvait être révolutionnaire dans des usages concrets. Cette découverte a été un déclic.</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-body">
+              <p class="timeline-tag">Spécialisation</p>
+              <p>J'ai compris plus concrètement ce que je voulais faire : me spécialiser dans ce domaine, comprendre comment ces systèmes sont conçus, ce qu'ils rendent possible, et jusqu'où on peut aller avec eux. Au-delà de l'aspect technologique, j'ai tout de suite perçu leur potentiel et les perspectives professionnelles qu'offre cette spécialisation.</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-body">
+              <p class="timeline-tag">Stage — Nameshield</p>
+              <p>Dans cette logique, j'ai réalisé un stage de deux mois chez Nameshield à Angers. Cette expérience m'a permis de découvrir le fonctionnement concret d'une équipe en entreprise : travail collaboratif, outils de communication et de suivi, importance des tests, enjeux liés à la production. J'y ai notamment travaillé sur la conception d'une méthode optimale de suppression massive de clés dans une base de données Redis, ce qui m'a apporté une première expérience technique en environnement professionnel, avec de vraies contraintes de performance et de fiabilité.</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-body">
+              <p class="timeline-tag">Australie</p>
+              <p>Durant cette période, j'ai également traversé une épreuve personnelle importante avec le décès de mon père. Pour prendre du recul et faire mon deuil, je suis parti juste après ce stage pendant un an et demi en Australie, entre Melbourne et Adelaide. Cette expérience m'a permis de me ressourcer, de découvrir une autre culture, d'apprendre à me débrouiller seul, à sortir de ma zone de confort, à rencontrer des locaux, et à améliorer significativement mon anglais.</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-body">
+              <p class="timeline-tag">Retour</p>
+              <p>À mon retour, j'ai décidé de rentrer définitivement à Angers pour me consacrer sérieusement à mes études et à la concrétisation de projets professionnels.</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <span class="timeline-dot timeline-dot-active" aria-hidden="true"></span>
+            <div class="timeline-body">
+              <p class="timeline-tag">Aujourd'hui</p>
+              <p>Je suis aujourd'hui titulaire d'une Licence Informatique, et je sais à quel point il est important d'avoir un profil réellement livrable sur le marché du travail : non seulement avec des compétences académiques solides, mais aussi avec des expériences professionnelles concrètes. C'est dans cette logique que je recherche actuellement une alternance afin d'intégrer un cycle ingénieur sur 3 ans. Mon objectif est clair : continuer à développer des compétences techniques solides, apprendre aux côtés de professionnels, et m'inscrire dans une trajectoire où je pourrai transformer ma passion de toujours en expertise utile, concrète et durable.</p>
+            </div>
+          </li>
+        </ol>
       </div>
-      <pre id="eventCode" class="event-code"><code></code></pre>
-    </article>
-  </div>
-</section>
+    </section>
 
     <section id="contact" class="section reveal">
       <div class="container contact-box">
@@ -217,6 +253,6 @@ $ traceforge scan ./apps/api
     <p>© <span id="year"></span> Walid Smihi</p>
   </footer>
 
-  <script src="script.js?v=20260713-1"></script>
+  <script src="script.js?v=20260713-2"></script>
 </body>
 </html>
