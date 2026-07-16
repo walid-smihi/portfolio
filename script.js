@@ -70,6 +70,19 @@ timelineItems.forEach((item) => {
   });
 });
 
+const videoFrame = document.getElementById('video-of-week');
+
+if (videoFrame) {
+  fetch('video-of-week.json', { cache: 'no-store' })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (data && data.videoId) {
+        videoFrame.src = `https://www.youtube.com/embed/${data.videoId}`;
+      }
+    })
+    .catch(() => {});
+}
+
 const revealObserver = new IntersectionObserver(
   (entries, obs) => {
     entries.forEach((entry) => {
