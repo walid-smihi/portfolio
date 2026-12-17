@@ -43,6 +43,31 @@ const demos = {
     n.forEach((a, i) => { if (a.p < 0) return; const b = n[a.p], v = Math.max(0, Math.min(1, (c - a.d * .7 - a.o * 1.2) * 2)), win = c > 5.2 && demos.best.has(i); if (!v) return; g.strokeStyle = win ? gold : dim; g.lineWidth = win ? 4 : 1.6; g.beginPath(); g.moveTo(b.x * w, b.y * h); g.lineTo((b.x + (a.x - b.x) * v) * w, (b.y + (a.y - b.y) * v) * h); g.stroke(); });
     n.forEach((a, i) => { const v = a.d ? Math.max(0, Math.min(1, (c - a.d * .7 - a.o * 1.2 - .4) * 3)) : 1, win = c > 5.2 && demos.best.has(i); if (v) dot(g, a.x * w, a.y * h, (win ? 7 : a.d ? 4 : 8) * v, win || !a.d ? gold : vio); });
   },
+  // Passerelle : un pont bloc par bloc, un saut par-dessus l'adversaire, un point
+  game(g, w, h, t) {
+    const b = Math.max(20, Math.min(h / 17, w / 17)), gy = h - b * 4, c = t % 10, R = (x, y, a, d, f) => { g.fillStyle = f; g.fillRect(Math.round(x), Math.round(y), Math.ceil(a), Math.ceil(d)); };
+    const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#41afc8'); sky.addColorStop(.75, '#a6e3dc'); g.fillStyle = sky; g.fillRect(0, 0, w, h);
+    R(w * .84, h * .13, b * 2, b * 2, '#fff0bd');
+    for (let i = 0; i < 4; i++) { const x = ((i * .31 + t * .006) % 1.25 - .15) * w, y = h * [.1, .3, .2, .42][i]; R(x, y, b * 4, b * .7, '#ffffffa0'); R(x + b, y - b * .6, b * 2.2, b * .6, '#ffffffa0'); }
+    for (let k = 0; k < 2; k++) for (let i = 0; i * b * 9 < w + b * 9; i++) for (let s = 0; s < 5; s++) R(i * b * 9 - s * b + (k ? b * 4 : 0) - b, h - b * (k ? 3.4 : 5.4) + s * b, b * (2 + s * 2), b * 6, k ? '#d7aa68' : '#e6c88d');
+    const block = (x, y, f = '#e9c27a', s = '#c9974f') => { R(x, y, b, b, f); R(x, y, b, b * .14, '#f8dda4'); R(x + b * .25, y + b * .4, b * .22, b * .14, s); R(x + b * .6, y + b * .65, b * .18, b * .12, s); R(x, y + b * .9, b, b * .1, s); };
+    const A = 5, B = w - b * 8, pit = w - b * 3.5, pitL = b * 1.5;
+    const hole = (x, f, d) => { R(x, gy, b * 2, b * 2, '#7cc9cf'); R(x, gy + b, b * 2, b, f); R(x, gy + b * 1.3, b * 2, b * .2, '#fff'); R(x, gy + b * 1.75, b * 2, b * .25, d); };
+    for (let r = 0; r < 3; r++) { for (let i = 0; i < A; i++) if (r < 2 || i < 4) block(i * b, gy + r * b); for (let x = B; x < w; x += b) if (r < 2 || x > B + b) block(x, gy + r * b); }
+    hole(pitL - b * .5, '#d8352f', '#9b1f1b'); hole(pit, '#2c62d6', '#1a3f94');
+    const n = Math.ceil((B - A * b) / b), walk = Math.min(1, c / 5.2), x0 = b * 4, x1 = B + b * .3, done = c > 8.8;
+    let x = x0 + (x1 - x0) * walk, y = gy, jump = 0;
+    for (let i = 0; i < n; i++) if (A * b + i * b < x + b * 1.6 && !(done && (c - 8.8) * 12 > i % 12)) block(A * b + i * b, gy, '#d8352f', '#9b1f1b');
+    if (c > 5.2) { jump = Math.min(1, (c - 5.2) / 1.1); x = x1 + (pit + b - x1) * jump; y = gy - Math.sin(jump * Math.PI) * b * 4.2; if (jump === 1) y = gy + Math.min(1, (c - 6.3) * 4) * b * 1.6; }
+    const man = (px, py, f, d, hair, dir, sw, run) => {
+      const u = b / 8, q = (a, e, l, m, k) => R(px + (dir > 0 ? a : -a - l) * u, py - e * u, l * u, m * u, k), l = run ? Math.sin(t * 14) * 1.6 : 0;
+      q(-2.6 + l, 4, 2.2, 4, '#3a2417'); q(.4 - l, 4, 2.2, 4, '#4b3020'); q(-3, 10, 6, 6, f); q(-3, 4.8, 6, .9, d); q(-3, 15.4, 6, 5.4, '#f0bd8f'); q(-3.2, 16.6, 6.4, 2.2, hair); q(-3.2, 14.6, 6.4, 1.1, f); q(1, 13, 1.1, 1.4, '#20150f');
+      g.save(); g.translate(px + dir * 2.4 * u, py - 8.4 * u); g.scale(dir, 1); g.rotate(sw); g.fillStyle = '#f2fbff'; g.fillRect(2.4 * u, -9 * u, 1.4 * u, 8.4 * u); g.fillStyle = '#7a4d2a'; g.fillRect(1.6 * u, -1 * u, 3 * u, 1.2 * u); g.fillStyle = d; g.fillRect(-.6 * u, -1 * u, 3.4 * u, 1.9 * u); g.restore();
+    };
+    man(B + b * 2.6, gy, '#2c62d6', '#1a3f94', '#f2c94c', jump > .6 ? 1 : -1, .2 + Math.sin(t * 9) * .45 * (c > 4 && c < 7 ? 1 : .15), false);
+    if (c < 6.9) { g.save(); if (jump === 1) { g.beginPath(); g.rect(0, 0, w, gy + b * 1.1); g.clip(); } man(x, y, '#d8352f', '#9b1f1b', '#3b2416', 1, .25, c < 5.2); g.restore(); }
+    if (c > 6.5 && c < 9.2) { const p = c - 6.5; for (let i = 0; i < 26; i++) { const a = i * 2.4, v = 3 + (i * 7 % 5); R(pit + b + Math.cos(a) * v * b * .42 * p, gy - b * p * (v * 1.1) + p * p * b * 2.4, b * .2, b * .2, ['#d8352f', '#ffc24a', '#fff'][i % 3]); } text(g, '+1', pit + b, gy - b * (1.4 + Math.min(1, p) * 1.6), b * 1.5, '#d8352f', 'center'); }
+  },
 };
 
 export function play() {
