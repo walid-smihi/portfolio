@@ -1,0 +1,10 @@
+{
+  "name": "portfolio-walid-smihi",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild main.js --bundle --minify --format=iife --target=es2022 --outfile=../site.js"
+  },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
