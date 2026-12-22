@@ -37,6 +37,29 @@ const demos = {
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const v = demos.px[(j * N + i) * 4 + 3] / 255, done = j < wy || (j < wy + 4 && i < wx + 4); g.globalAlpha = .12 + v * .88; g.fillStyle = v > .1 ? (done ? gold : white) : dim; g.fillRect(ox + i * s + 1, oy + j * s + 1, s - 2, s - 2); }
     g.globalAlpha = 1; g.strokeStyle = pink; g.lineWidth = 3; g.strokeRect(ox + wx * s, oy + wy * s, s * 4, s * 4);
   },
+  // CircSim : un circuit RC, puis la charge du condensateur tracée point par point
+  circuit(g, w, h, t) {
+    const c = t % 8, p = Math.min(1, c / 5), fs = Math.max(12, Math.min(16, w / 30));
+    const L = w * .08, R = w * .38, T = h * .22, B = h * .78, mid = (T + B) / 2;
+    g.strokeStyle = vio; g.lineWidth = 2.2; g.lineCap = 'round';
+    const line = (pts) => { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); };
+    line([[L, mid - 14], [L, T], [L + (R - L) * .3, T]]);
+    const zx = L + (R - L) * .3, zw = (R - L) * .4, zz = Array.from({ length: 9 }, (_, i) => [zx + zw * i / 8, T + (i % 2 ? -8 : 8) * (i && i < 8 ? 1 : 0)]);
+    g.strokeStyle = gold; line(zz); g.strokeStyle = vio;
+    line([[zx + zw, T], [R, T], [R, mid - 6]]); line([[R, mid + 6], [R, B], [L, B], [L, mid + 14]]);
+    g.strokeStyle = gold; g.lineWidth = 3; line([[R - 16, mid - 6], [R + 16, mid - 6]]); line([[R - 16, mid + 6], [R + 16, mid + 6]]);
+    line([[L - 14, mid - 14], [L + 14, mid - 14]]); g.lineWidth = 2.2; line([[L - 8, mid + 14], [L + 8, mid + 14]]);
+    text(g, 'R', zx + zw / 2, T - 22, fs, white, 'center'); text(g, 'C', R + 30, mid, fs, white, 'left'); text(g, 'E', L - 26, mid, fs, white, 'center');
+    const loop = [[L, B], [L, T], [R, T], [R, B], [L, B]], seg = loop.slice(1).map(([x, y], i) => Math.hypot(x - loop[i][0], y - loop[i][1])), tot = seg.reduce((a, b) => a + b, 0);
+    if (p < 1) for (let i = 0; i < 7; i++) { let d = ((c * .35 + i / 7) % 1) * tot, j = 0; while (d > seg[j]) d -= seg[j++]; const [x1, y1] = loop[j], [x2, y2] = loop[j + 1], f = d / seg[j]; dot(g, x1 + (x2 - x1) * f, y1 + (y2 - y1) * f, 3.2 * Math.exp(-p * 2), pink); }
+    const X0 = w * .52, X1 = w * .95, Y0 = h * .8, Y1 = h * .18;
+    g.strokeStyle = dim; g.lineWidth = 1.5; line([[X0, Y1 - 6], [X0, Y0], [X1, Y0]]);
+    g.setLineDash([5, 6]); line([[X0, Y1], [X1, Y1]]); g.setLineDash([]);
+    g.strokeStyle = gold; g.lineWidth = 3; g.beginPath();
+    for (let i = 0; i <= 60 * p; i++) { const u = i / 60, x = X0 + (X1 - X0) * u, y = Y0 - (Y0 - Y1) * (1 - Math.exp(-u * 5)); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+    text(g, 'Vc(t)', X0 + 8, Y1 - 16, fs, white); text(g, 't', X1, Y0 + 16, fs, white, 'center');
+    if (c > 5.3) { text(g, 'τ = RC', (X0 + X1) / 2, h * .9, fs, pink, 'center'); text(g, 'Vc = E(1 − e^(−t/τ))', (X0 + X1) / 2, h * .52, fs * .9, white, 'center'); }
+  },
   tree(g, w, h, t) {
     if (!demos.nodes) { let q = 5; const r = () => ((q = (q * 16807) % 2147483647) / 2147483647); const n = [{ x: .5, y: .1, d: 0, p: -1 }]; const grow = (i, a, b, d) => { if (d > 5) return; const c = d < 3 ? 3 : 2; for (let k = 0; k < c; k++) if (d < 2 || r() > .28) { const l = a + (b - a) * k / c, m = a + (b - a) * (k + 1) / c; n.push({ x: (l + m) / 2, y: .1 + d * .16, d, p: i, o: r() }); grow(n.length - 1, l, m, d + 1); } }; grow(0, .04, .96, 1); demos.nodes = n; const deep = n.map((_, i) => i).filter((i) => n[i].d === 5); demos.best = new Set(); for (let i = deep[Math.floor(deep.length * .62)]; i >= 0; i = n[i].p) demos.best.add(i); }
     const n = demos.nodes, c = t % 8;
