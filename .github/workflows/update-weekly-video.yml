@@ -2,7 +2,8 @@ name: Update weekly video
 
 on:
   schedule:
-    - cron: "0 6 * * 1" # tous les lundis à 06:00 UTC
+    # Le lundi, puis le mardi en secours : le script s'arrête dès que la semaine est à jour
+    - cron: "17 5,8,11,14,17,20 * * 1,2"
   workflow_dispatch: {}
 
 permissions:
@@ -12,43 +13,13 @@ jobs:
   update-video:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Fetch latest video from channel RSS feed
-        id: fetch
         env:
           CHANNEL_ID: UCWedHS9qKebauVIK2J7383g
-        run: |
-          curl -s "https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}" -o feed.xml
-          python3 <<'PY'
-          import json
-          import xml.etree.ElementTree as ET
-          from datetime import datetime, timezone
-
-          ns = {
-              "atom": "http://www.w3.org/2005/Atom",
-              "yt": "http://www.youtube.com/xml/schemas/2015",
-              "media": "http://search.yahoo.com/mrss/",
-          }
-          tree = ET.parse("feed.xml")
-          entry = tree.getroot().find("atom:entry", ns)
-          video_id = entry.find("yt:videoId", ns).text
-          title = entry.find("atom:title", ns).text
-
-          with open("video-of-week.json", "w") as f:
-              json.dump(
-                  {
-                      "videoId": video_id,
-                      "title": title,
-                      "updatedAt": datetime.now(timezone.utc).isoformat(),
-                  },
-                  f,
-                  indent=2,
-                  ensure_ascii=False,
-              )
-              f.write("\n")
-          PY
-          rm feed.xml
+          FORCE: ${{ github.event_name == 'workflow_dispatch' }}
+        run: python3 .github/scripts/weekly_video.py
 
       - name: Commit and push if changed
         run: |
